@@ -1,0 +1,31 @@
+name: Verify
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.11', '3.12', '3.13', '3.14']
+    env:
+      UV_PYTHON: ${{ matrix.python }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install pinned tooling
+        run: |
+          pipx install uv==0.12.13
+          uv sync --locked
+      - name: Test and inspect distributions
+        run: |
+          uv run --locked pre-commit run --all-files
+          uv run --locked pytest -q
+          uv build --no-sources
+          uv run --locked twine check --strict dist/*
+          uv run --locked python tools/check_release.py dist/*
+          bash tools/smoke.sh

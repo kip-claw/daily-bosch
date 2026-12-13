@@ -1,0 +1,7 @@
+# Security and disclosure
+
+Do not open a public issue containing customer data or credentials. Use a repository private vulnerability report once enabled, or contact the operator through an established private channel. Do not send tokens as evidence. Revoke exposed credentials before removing content, then review logs, Git history, distributed archives and cached copies. No supported stable release exists yet.
+
+The profile, storage executable, website build scripts, agent CLI, Git hooks and local operating account are trusted code. Never run with elevated privileges or use an untrusted checkout. Keep secrets in an owner-only file outside source control. No interpolation, shell sourcing or key values in sample files. Never share a run directory, production trace, real headline fixture, device ID or private profile. The subprocess environment is filtered, not a security sandbox: programs running as the operator can read that account’s files. Use a dedicated account and read-only or narrowly scoped credentials where possible.
+
+Do not authorize live publication until rights to process the source, transmit prompts and republish titles and artwork are clear. Headlines and model output are untrusted. Rank validation does not establish truth or editorial fitness. The offline content gate checks known patterns and allowed paths, not all possible secrets or confidential prose. Review every new tracked path, authorship metadata, dependencies, archives and public workflow logs manually as well.

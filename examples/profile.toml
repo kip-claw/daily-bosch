@@ -1,0 +1,23 @@
+# Copy outside the repository, restrict to the owner, then replace every example.
+state = "/opt/example/state"
+site = "/opt/example/site"
+url = "https://example.org/apps/news-bosch"
+host = "example.org"
+source = "Example News"
+credentials = "/opt/example/credentials"
+node = "/usr/bin/node"
+node_version = "v24.0.0"
+theme_model = "example/model"
+zone = "UTC"
+publish = false
+paid_fallback = false
+
+# Optional. Omit the entire integration to disable it.
+# search_path = "/opt/example/bin:/usr/local/bin:/usr/bin:/bin"
+# telegram_target = "example"
+# frame_cli = "/opt/example/bin/frame-art"
+# frame_host = "example.invalid"
+# frame_token_file = "/opt/example/pairing"
+# transfer = "/opt/example/bin/storage"
+# archive = "daily-bosch"
+# mount = "/opt/example/volume"

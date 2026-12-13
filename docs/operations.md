@@ -1,0 +1,27 @@
+# Operator guide
+
+## Private installation
+
+Use a dedicated unprivileged account. Keep profile, data and credentials outside both Git checkouts. Set `umask 077`; create a protected directory and copy `examples/profile.toml` there with `install -m 600`. The CLI takes `--profile ABSOLUTE_PATH` before the command or reads `DAILY_BOSCH_PROFILE`. Paths are absolute, not shell expressions. Leave optional integrations absent unless authorized. Credential files use single-line `NAME=value` entries, not shell code. `CHARTBEAT_API_KEY` is for authorized top-pages access. Only direct fallback or Frame editing needs `OPENAI_API_KEY`. OpenClaw, Git and storage authenticate separately. The CLI never provisions them.
+
+## Dependencies and data flow
+
+Use Linux with Python 3.11+, timezone data, Pillow with WebP, Bash, GNU coreutils, flock, jq, Git, Node, npm and OpenClaw (`infer model run`, `infer image generate`, optional `message send`). Match `node_version` to `node --version` including the leading v. Put the intended binaries first in `search_path`. `doctor` checks local prerequisites, not accounts, billing, deployment or device access. Set `theme_model` to an allowed model supporting low thinking. The primary image model is `openai/gpt-image-2`; `paid_fallback` authorizes a separate direct Images request. Configuring the entire Frame group separately authorizes image edits and TV delivery. A configured Telegram destination receives the color image, link, themes and status. API calls, command arguments and local process listings can reveal editorial material: isolate the account.
+
+The source is a dated Chartbeat top-pages snapshot for `host`. Direction is seeded by local date and avoids seven recent sets of motifs. Ranked headlines and attention data enter model requests. Invalid themes stop the run. A validated 4K color image, dated WebP, preview and monochrome rendering serve different purposes. Do not use the thumbnail as the original. Private run files include source metrics, prompts, receipts and error logs. Restrict access and set an appropriate retention policy.
+
+## Website adapter
+
+Use a dedicated trusted clean `main` checkout with `origin/main`, an existing JSON array at `src/lib/newsBosch.json`, executable `node_modules/.bin/prettier`, and working `npm run lint`, `check`, `build` scripts. Git identity, hooks, push access and deployment are the operator’s responsibility. The adapter commits that index, dated and latest WebP, dated and latest e-ink PNG and `static/images/news-bosch/previews/YYYY-MM-DD.webp`. Public fields include titles, URLs, theme interpretations, disclosure, model, direction and timestamps. Ensure the site escapes untrusted content and renders the expected routes under `url/YYYY/MM/DD/`. Set `skill_name` to preserve a prior public attribution, `owner` for the private report. No framework or site is bundled.
+
+## Scheduling and recovery
+
+Use your scheduler with an absolute executable path and explicit private profile. Example sequence in the configured local zone: `run --publish` daily at 05:00 (allow 45 minutes), `pending` every five minutes if enabled (60 seconds), `archive` daily at 08:00 if configured. Avoid duplicate schedules. Use `lock` for the shared job lock and `site_lock` shared by other website writers. Optional `log_dir`, `log_name`, `archive_log`, `log_hook` support existing logging. The Bash hook receives job name, exit code, elapsed seconds and notes. Inspect the JSONL terminal receipt separately from the scheduler result. Frame or Telegram failure does not undo publication.
+
+After an interruption, inspect Git and the stage log. A normal rerun verifies the remote day or reuses a same-day validated checkpoint. If dirty, divergent or mismatched, review and repair manually. Never auto-reset or force push. Keep `BOSCH_FORCE_REPUBLISH` unset in the scheduler. Only set it to `1` for an explicitly authorized replacement of a published day, never for ordinary recovery. `report` checks publication against the retained source, not the live URL. `resume` can bill a Frame edit; `pending` only reselects a verified upload. The Frame program must support `upload IMAGE --host HOST --token-file FILE --matte none --confirm-upload` and `display ID --host HOST --token-file FILE --confirm-display`; successful upload output includes `content_id: ID`.
+
+## Storage adapter
+
+Configure `transfer`, `archive` and `mount` together. Use a trusted executable. `status` must print a line ending in the exact mounted filesystem path. `push LOCAL/ RELATIVE/` merges without deleting older remote files. `pull RELATIVE/ LOCAL/` copies directory contents; `pull RELATIVE/YYYY-MM-DD-* LOCAL/` restores matching directories for historical reports. Honor `NAS_PULL_EXCLUDE=*.png` to avoid large restores. Return nonzero on any failure. Use authenticated transport and restrict remote permissions. Validate the adapter with disposable files before enabling retirement. The archive must be independent storage, not a local mirror of the staging directory.
+
+`archive --dry-run` lists counts only. `archive` copies all timestamped folders, reads them back and compares SHA-256 hashes before removing earlier local runs. It preserves today, an active queue match and a small motif cache. An outage or mismatch stops retirement. Restore a run to a new private directory; never overwrite an active run. Maintain a separate backup of the archive.

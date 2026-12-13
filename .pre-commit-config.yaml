@@ -1,0 +1,29 @@
+repos:
+  - repo: local
+    hooks:
+      - id: format
+        name: Ruff format
+        language: system
+        entry: uv run --locked ruff format --check
+        types: [python]
+      - id: lint
+        name: Ruff lint
+        language: system
+        entry: uv run --locked ruff check
+        types: [python]
+      - id: types
+        name: Python types
+        language: system
+        entry: uv run --locked ty check src tests tools
+        pass_filenames: false
+      - id: shellcheck
+        name: ShellCheck
+        language: system
+        entry: uv run --locked shellcheck
+        types: [shell]
+      - id: private-data
+        name: Check staged and tracked files for private data
+        language: system
+        entry: uv run --locked python tools/check_release.py --no-history
+        pass_filenames: false
+        always_run: true
