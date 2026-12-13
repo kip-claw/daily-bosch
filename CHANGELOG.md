@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0rc1 — unreleased
+## 0.1.0 — 2026-12-13
 
 - Extracted the daily news-art routine into an installable CLI and agent skill.
 - Added private deployment profiles, offline demonstration and explicit live controls.

@@ -1,0 +1,40 @@
+name: Publish reviewed release to PyPI
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Stable version without v
+        required: true
+      wheel:
+        description: Reviewed wheel SHA-256
+        required: true
+      source:
+        description: Reviewed source SHA-256
+        required: true
+permissions: {}
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'kip-claw/daily-bosch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Fetch and verify exact release files without executing them
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ inputs.version }}
+          WHEEL: ${{ inputs.wheel }}
+          SOURCE: ${{ inputs.source }}
+        run: |
+          set -euo pipefail
+          [[ $VERSION =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ $WHEEL =~ ^[a-f0-9]{64}$ && $SOURCE =~ ^[a-f0-9]{64}$ ]]
+          mkdir dist && cd dist
+          whl="daily_bosch-$VERSION-py3-none-any.whl"
+          src="daily_bosch-$VERSION.tar.gz"
+          gh release download "v$VERSION" -R "$GITHUB_REPOSITORY" -p "$whl" -p "$src"
+          printf '%s  %s\n' "$WHEEL" "$whl" "$SOURCE" "$src" | sha256sum --check --strict
+      - uses: pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086 # release/v1

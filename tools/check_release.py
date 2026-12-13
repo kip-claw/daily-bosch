@@ -103,6 +103,11 @@ def inspect_text(text):
             raise Rejected(reason)
     for match in ASSIGN.finditer(text):
         key, quote, value = match.groups()
+        # GitHub Actions OIDC permission, not a credential assignment.
+        if key == "id-token" and value == "write":
+            start = text.rfind("\n", 0, match.start()) + 1
+            if text[start:].split("\n", 1)[0].strip() == f"{key}: {value}":
+                continue
         if PLACEHOLDER.fullmatch(value) or value.replace("_", "") == key.replace("_", ""):
             continue
         # Avoid treating Python expressions and type annotations as literal values.

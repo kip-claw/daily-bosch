@@ -4,12 +4,20 @@ build-backend = "uv_build"
 
 [project]
 name = "daily-bosch"
-version = "0.1.0rc1"
+version = "0.1.0"
+license = "MIT"
+license-files = ["LICENSE"]
 description = "Build a daily allegorical triptych from a ranked news snapshot"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = ["click>=8.1,<9", "pillow>=12.2,<14"]
 classifiers = ["Development Status :: 3 - Alpha", "Operating System :: POSIX :: Linux", "Programming Language :: Python :: 3 :: Only"]
+
+[project.urls]
+Repository = "https://github.com/kip-claw/daily-bosch"
+Issues = "https://github.com/kip-claw/daily-bosch/issues"
+Documentation = "https://github.com/kip-claw/daily-bosch/tree/main/docs"
+Changelog = "https://github.com/kip-claw/daily-bosch/blob/main/CHANGELOG.md"
 
 [project.scripts]
 daily-bosch = "daily_bosch.cli:main"

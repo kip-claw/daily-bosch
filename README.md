@@ -2,7 +2,21 @@
 
 Turn a ranked news snapshot into a dated allegorical triptych. The toolkit checks that themes cite actual story ranks, keeps the private original separate from public previews and can recover a partially completed run without generating a second painting.
 
-**Release candidate.** This is a Linux operator tool, not a hosted service. It contains no accounts, publication checkout, model access, pairing material or example newsroom data. Public distribution awaits licensing and source-rights review.
+Daily Bosch is an [MIT-licensed](LICENSE) Linux command-line tool and agent skill, not a hosted service. It includes no accounts, model access, publishing site or newsroom data.
+
+## Install a release
+
+With Python 3.11+ and uv, download the wheel and checksums from the [release](https://github.com/kip-claw/daily-bosch/releases/tag/v0.1.0) into an empty directory. With GitHub CLI:
+
+```sh
+gh release download v0.1.0 -R kip-claw/daily-bosch -p '*.whl' -p SHA256SUMS
+sha256sum --check --ignore-missing SHA256SUMS
+uv tool install ./daily_bosch-0.1.0-py3-none-any.whl
+daily-bosch demo sample
+daily-bosch skill
+```
+
+Stop if verification fails. The last command prints the installed `SKILL.md` path. Review it before linking its containing directory into your agent's skills directory. Keep deployment settings separate. For scheduled use, follow the [locked installation and rollback guide](docs/releases.md).
 
 ## Try it offline
 

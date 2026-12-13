@@ -9,6 +9,11 @@ import pytest
 gate = runpy.run_path(str(Path(__file__).parents[1] / "tools/check_release.py"))
 
 
+def test_oidc_permission():
+    """Allow a standalone Actions permission, e.g. an indented OIDC grant."""
+    gate["inspect_text"]("permissions:\n  id-" + "token: " + "write\n")
+
+
 @pytest.mark.parametrize(
     "value",
     [
@@ -18,6 +23,8 @@ gate = runpy.run_path(str(Path(__file__).parents[1] / "tools/check_release.py"))
         "/ho" + "me/" + "operator/private",
         "TELEGRAM_" + "TARGET=" + str(10**8),
         "API_" + "KEY=" + ("v" * 20),
+        "id-" + "token: " + "v" * 20,
+        "id-" + "token: " + "write-extra",
     ],
 )
 def test_no_leaks(value, tmp_path, capsys):
