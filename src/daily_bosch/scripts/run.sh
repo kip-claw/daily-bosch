@@ -28,6 +28,18 @@ notify() {
   timeout -k 5 60 openclaw message send --channel telegram --target "$TELEGRAM_TARGET" "$@" >> "$LOGFILE" 2>&1
 }
 
+# The Gateway only sends local files from its own directories, not from run folders.
+notify_image() {
+  local image=$1 message=$2 media_dir staged rc=0
+  [[ -n $TELEGRAM_TARGET ]] || return 0
+  media_dir=${OPENCLAW_STATE_DIR:-$HOME/.openclaw}/media
+  mkdir -p "$media_dir" || return 1
+  staged=$(mktemp "$media_dir/daily-bosch-XXXXXX.png") || return 1
+  cp "$image" "$staged" && notify --media "$staged" -m "$message" || rc=$?
+  rm -f "$staged"
+  return "$rc"
+}
+
 on_exit() {
   local rc=$? duration=$(( $(date +%s) - SCRIPT_START ))
   trap - EXIT
@@ -392,7 +404,7 @@ Frame: $FRAME_STATUS.
 $THEMES_MESSAGE"
 if [[ -z $TELEGRAM_TARGET ]]; then
   TELEGRAM_STATUS=disabled
-elif notify --media "$RUN_DIR/image.png" -m "$PUBLISHED_MSG"; then
+elif notify_image "$RUN_DIR/image.png" "$PUBLISHED_MSG"; then
   TELEGRAM_STATUS=delivered
 else
   TELEGRAM_STATUS=failed
