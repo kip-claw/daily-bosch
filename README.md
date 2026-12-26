@@ -6,12 +6,12 @@ Daily Bosch is an [MIT-licensed](LICENSE) Linux command-line tool and agent skil
 
 ## Install a release
 
-With Python 3.11+ and uv, download the wheel and checksums from the [release](https://github.com/kip-claw/daily-bosch/releases/tag/v0.1.0) into an empty directory. With GitHub CLI:
+With Python 3.11+ and uv, download the wheel and checksums from the [release](https://github.com/kip-claw/daily-bosch/releases/tag/v0.1.1) into an empty directory. With GitHub CLI:
 
 ```sh
-gh release download v0.1.0 -R kip-claw/daily-bosch -p '*.whl' -p SHA256SUMS
+gh release download v0.1.1 -R kip-claw/daily-bosch -p '*.whl' -p SHA256SUMS
 sha256sum --check --ignore-missing SHA256SUMS
-uv tool install ./daily_bosch-0.1.0-py3-none-any.whl
+uv tool install ./daily_bosch-0.1.1-py3-none-any.whl
 daily-bosch demo sample
 daily-bosch skill
 ```
